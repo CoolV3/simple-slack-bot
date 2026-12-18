@@ -8,7 +8,12 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!
 });
 
+
+
 (async () => {
+
+    const mentionReplies: string[] = ["Whats up?", ":question:", ":hii:"]
+
     app.event("member_joined_channel", async ({event, say}) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`Welcome <@${event.user}> to the channel! :blob-cool:`)
@@ -19,6 +24,13 @@ const app = new App({
         if (event.channel === process.env.CHANNEL_ID) {
             const leftmessage = await say(`Oh no! <@${event.user}> left the channel.`)
             await client.reactions.add({channel: event.channel, timestamp: leftmessage.ts, name: "hs"})
+        }
+    })
+
+    app.event("app_mention", async ({event, say}) => {
+        const reply = mentionReplies[Math.floor(Math.random() * mentionReplies.length)];
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(reply ?? ":hi:")
         }
     })
 
