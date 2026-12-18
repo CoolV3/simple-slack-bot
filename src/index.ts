@@ -23,6 +23,7 @@ const app = new App({
     app.event("member_left_channel", async ({event, say, client}) => {
         if (event.channel === process.env.CHANNEL_ID) {
             const leftmessage = await say(`Oh no! <@${event.user}> left the channel.`)
+            if (leftmessage.ts === undefined) return
             await client.reactions.add({channel: event.channel, timestamp: leftmessage.ts, name: "hs"})
         }
     })
